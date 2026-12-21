@@ -12,7 +12,6 @@ Dexter 是一个面向金融研究的自主智能体。它会制定研究计划�
 - [🚀 运行](#-运行)
 - [📊 评测](#-评测)
 - [🐛 调试](#-调试)
-- [📱 在 WhatsApp 中使用](#-在-whatsapp-中使用)
 - [🤝 参与贡献](#-参与贡献)
 - [📄 许可证](#-许可证)
 
@@ -170,22 +169,6 @@ Dexter 会把工具调用写入日志，便于排查问题和查看历史记录�
 ```
 
 这些记录可以帮助你查看 Dexter 获取了哪些数据，以及它如何解读这些数据。
-
-## 📱 在 WhatsApp 中使用
-
-把 WhatsApp 账号连接到 Dexter 网关后，就可以通过 WhatsApp 提问。在和自己的对话中发送消息，Dexter 会在同一个对话里回复。
-
-```bash
-# 扫描二维码，连接你的 WhatsApp 账号
-bun run gateway:login
-
-# 启动网关
-bun run gateway
-```
-
-然后打开 WhatsApp，找到与自己的聊天窗口，发送一个问题给 Dexter。
-
-详细的安装步骤、配置选项和故障排查见 [WhatsApp 网关说明](src/gateway/channels/whatsapp/README.md)。
 
 ## 🤝 参与贡献
 
