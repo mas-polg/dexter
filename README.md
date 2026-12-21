@@ -1,192 +1,202 @@
 # Dexter 🤖
 
-Dexter is an autonomous financial research agent that thinks, plans, and learns as it works. It performs analysis using task planning, self-reflection, and real-time market data. Think Claude Code, but built specifically for financial research.
+Dexter 是一个面向金融研究的自主智能体。它会制定研究计划，结合实时市场数据开展分析，并在过程中复核和调整自己的结论。你可以把它理解为专门用于金融研究的 Claude Code。
 
-<img width="665" height="452" alt="Screenshot 2026-04-02 at 4 16 57 PM" src="https://github.com/user-attachments/assets/02418111-5f48-4a66-be5d-dc9bf9806284" />
+<img width="665" height="452" alt="Dexter 终端界面截图" src="https://github.com/user-attachments/assets/02418111-5f48-4a66-be5d-dc9bf9806284" />
 
-## Table of Contents
+## 目录
 
-- [👋 Overview](#-overview)
-- [✅ Prerequisites](#-prerequisites)
-- [💻 How to Install](#-how-to-install)
-- [🚀 How to Run](#-how-to-run)
-- [📊 How to Evaluate](#-how-to-evaluate)
-- [🐛 How to Debug](#-how-to-debug)
-- [📱 How to Use with WhatsApp](#-how-to-use-with-whatsapp)
-- [🤝 How to Contribute](#-how-to-contribute)
-- [📄 License](#-license)
+- [👋 项目概览](#-项目概览)
+- [✅ 使用前准备](#-使用前准备)
+- [💻 安装](#-安装)
+- [🚀 运行](#-运行)
+- [📊 评测](#-评测)
+- [🐛 调试](#-调试)
+- [📱 在 WhatsApp 中使用](#-在-whatsapp-中使用)
+- [🤝 参与贡献](#-参与贡献)
+- [📄 许可证](#-许可证)
 
-## ⚠️ Disclaimer
+## ⚠️ 免责声明
 
-This project is for **educational, entertainment, and informational purposes only**. It is not intended for real trading or investment.
+本项目仅供**学习、娱乐和信息参考**，不适用于实际交易或投资。
 
-- Not financial, investment, tax, or legal advice
-- No guarantees of accuracy, completeness, or fitness for any purpose
-- Outputs may be incorrect, incomplete, or out of date
-- Creator and contributors assume no liability for any financial losses or damages
-- Consult a licensed financial advisor before making investment decisions
-- Past performance does not indicate future results
+- 项目输出不构成金融、投资、税务或法律建议。
+- 项目不保证输出的准确性、完整性或对任何用途的适用性。
+- 输出可能存在错误、遗漏或时效性问题。
+- 项目创建者和贡献者不对任何财务损失或损害承担责任。
+- 做出投资决定前，请咨询持牌财务顾问。
+- 过往表现不代表未来结果。
 
-By using this software, you agree to use it solely for learning and informational purposes and accept all risks associated with its use.
+使用本软件即表示你同意仅将其用于学习和信息参考，并承担由此产生的风险。
 
-## 👋 Overview
+## 👋 项目概览
 
-Dexter takes complex financial questions and turns them into clear, step-by-step research plans. It runs those tasks using live market data, checks its own work, and refines the results until it has a confident, data-backed answer.  
+Dexter 会把复杂的金融问题拆成清晰的研究步骤，使用实时市场数据执行各项任务，检查中间结果并持续完善分析，最终给出有数据支撑的答案。
 
-**Key Capabilities:**
-- **Intelligent Task Planning**: Automatically decomposes complex queries into structured research steps
-- **Autonomous Execution**: Selects and executes the right tools to gather financial data
-- **Self-Validation**: Checks its own work and iterates until tasks are complete
-- **Real-Time Financial Data**: Access to income statements, balance sheets, and cash flow statements
-- **Safety Features**: Built-in loop detection and step limits to prevent runaway execution
+### 主要功能
 
-[![Twitter Follow](https://img.shields.io/twitter/follow/virattt?style=social)](https://twitter.com/virattt) [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=social&logo=discord)](https://discord.gg/jpGHv2XB6T)
+- **任务规划** — 自动将复杂问题拆分为结构化的研究步骤。
+- **自主执行** — 选择并调用合适的工具来收集金融数据。
+- **结果复核** — 检查分析结果，必要时继续迭代，直至任务完成。
+- **实时金融数据** — 获取利润表、资产负债表和现金流量表等数据。
+- **执行保护** — 内置循环检测和步骤上限，防止任务无限运行。
 
-<img width="1042" height="638" alt="Screenshot 2026-02-18 at 12 21 25 PM" src="https://github.com/user-attachments/assets/2a6334f9-863f-4bd2-a56f-923e42f4711e" />
+[![在 X 上关注](https://img.shields.io/twitter/follow/virattt?style=social)](https://twitter.com/virattt) [![加入 Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=social&logo=discord)](https://discord.gg/jpGHv2XB6T)
 
+<img width="1042" height="638" alt="Dexter 金融研究交互示例" src="https://github.com/user-attachments/assets/2a6334f9-863f-4bd2-a56f-923e42f4711e" />
 
-## ✅ Prerequisites
+## ✅ 使用前准备
 
-- [Bun](https://bun.com) runtime (v1.0 or higher)
-- OpenAI API key (get [here](https://platform.openai.com/api-keys))
-- Financial Datasets API key (get [here](https://financialdatasets.ai))
-- Exa API key (get [here](https://exa.ai)) - optional, for web search
+- [Bun](https://bun.com) 运行时，版本需为 v1.0 或更高。
+- OpenAI API 密钥可在 [OpenAI 平台](https://platform.openai.com/api-keys) 创建。
+- Financial Datasets API 密钥可在 [Financial Datasets](https://financialdatasets.ai) 创建。
+- [Exa](https://exa.ai) API 密钥为可选项，用于网页搜索。
 
-#### Installing Bun
+### 安装 Bun
 
-If you don't have Bun installed, you can install it using curl:
+如果还没安装 Bun，请按操作系统运行相应命令。
 
-**macOS/Linux:**
+**macOS / Linux**
+
 ```bash
 curl -fsSL https://bun.com/install | bash
 ```
 
-**Windows:**
+**Windows**
+
 ```bash
 powershell -c "irm bun.sh/install.ps1|iex"
 ```
 
-After installation, restart your terminal and verify Bun is installed:
+安装完成后，重新打开终端并检查 Bun 版本。
+
 ```bash
 bun --version
 ```
 
-## 💻 How to Install
+## 💻 安装
 
-1. Clone the repository:
-```bash
-git clone https://github.com/virattt/dexter.git
-cd dexter
-```
+1. 克隆仓库并进入项目目录。
 
-2. Install dependencies with Bun:
-```bash
-bun install
-```
+   ```bash
+   git clone https://github.com/virattt/dexter.git
+   cd dexter
+   ```
 
-3. Set up your environment variables:
-```bash
-# Copy the example environment file
-cp env.example .env
+2. 使用 Bun 安装依赖。
 
-# Edit .env and add your API keys (if using cloud providers)
-# OPENAI_API_KEY=your-openai-api-key
-# ANTHROPIC_API_KEY=your-anthropic-api-key (optional)
-# GOOGLE_API_KEY=your-google-api-key (optional)
-# XAI_API_KEY=your-xai-api-key (optional)
-# OPENROUTER_API_KEY=your-openrouter-api-key (optional)
+   ```bash
+   bun install
+   ```
 
-# Institutional-grade market data for agents
-# FINANCIAL_DATASETS_API_KEY=your-financial-datasets-api-key
+3. 创建 `.env` 并按需填写环境变量。
 
-# (Optional) If using Ollama locally
-# OLLAMA_BASE_URL=http://127.0.0.1:11434
+   ```bash
+   # 复制环境变量示例文件
+   cp env.example .env
 
-# Web Search (Exa preferred, Tavily fallback)
-# EXASEARCH_API_KEY=your-exa-api-key
-# TAVILY_API_KEY=your-tavily-api-key
-```
+   # 使用云模型服务时，在 .env 中填写对应的 API 密钥
+   # OPENAI_API_KEY=your-openai-api-key
+   # 其他云模型服务（可选）
+   # ANTHROPIC_API_KEY=your-anthropic-api-key
+   # GOOGLE_API_KEY=your-google-api-key
+   # XAI_API_KEY=your-xai-api-key
+   # OPENROUTER_API_KEY=your-openrouter-api-key
 
-## 🚀 How to Run
+   # 金融市场数据
+   # FINANCIAL_DATASETS_API_KEY=your-financial-datasets-api-key
 
-Run Dexter in interactive mode:
+   # 使用本地 Ollama 时配置（可选）
+   # OLLAMA_BASE_URL=http://127.0.0.1:11434
+
+   # 网页搜索优先使用 Exa，Tavily 作为备用
+   # EXASEARCH_API_KEY=your-exa-api-key
+   # TAVILY_API_KEY=your-tavily-api-key
+   ```
+
+## 🚀 运行
+
+在终端启动 Dexter 的交互模式。
+
 ```bash
 bun start
 ```
 
-Or with watch mode for development:
+开发时可使用监听模式，让 Dexter 在源文件改动后自动重启。
+
 ```bash
 bun dev
 ```
 
-## 📊 How to Evaluate
+## 📊 评测
 
-Dexter includes an evaluation suite that tests the agent against a dataset of financial questions. Evals use LangSmith for tracking and an LLM-as-judge approach for scoring correctness.
+Dexter 内置一套金融问题，用于评估智能体的回答。评测使用大语言模型判断答案是否正确，并通过 LangSmith 跟踪结果。
 
-**Run on all questions:**
+运行全部评测题目。
+
 ```bash
 bun run src/evals/run.ts
 ```
 
-**Run on a random sample of data:**
+随机抽取 10 道题进行评测。
+
 ```bash
 bun run src/evals/run.ts --sample 10
 ```
 
-The eval runner displays a real-time UI showing progress, current question, and running accuracy statistics. Results are logged to LangSmith for analysis.
+评测界面会实时显示进度、当前题目和累计正确率。结果会记录到 LangSmith，供后续分析。
 
-## 🐛 How to Debug
+## 🐛 调试
 
-Dexter logs all tool calls to a scratchpad file for debugging and history tracking. Each query creates a new JSONL file in `.dexter/scratchpad/`.
+Dexter 会把工具调用写入日志，便于排查问题和查看历史记录。每次查询都会在 `.dexter/scratchpad/` 下生成一个新的 JSONL 文件。
 
-**Scratchpad location:**
-```
+```text
 .dexter/scratchpad/
 ├── 2026-01-30-111400_9a8f10723f79.jsonl
 ├── 2026-01-30-143022_a1b2c3d4e5f6.jsonl
 └── ...
 ```
 
-Each file contains newline-delimited JSON entries tracking:
-- **init**: The original query
-- **tool_result**: Each tool call with arguments, raw result, and LLM summary
-- **thinking**: Agent reasoning steps
+日志每行是一条 JSON 记录，主要有三种类型。
 
-**Example scratchpad entry:**
+- **`init`** — 用户的原始问题。
+- **`tool_result`** — 工具调用记录，包括参数、原始结果和模型生成的摘要。
+- **`thinking`** — 智能体的推理步骤。
+
+下面是一条工具调用记录。
+
 ```json
-{"type":"tool_result","timestamp":"2026-01-30T11:14:05.123Z","toolName":"get_income_statements","args":{"ticker":"AAPL","period":"annual","limit":5},"result":{...},"llmSummary":"Retrieved 5 years of Apple annual income statements showing revenue growth from $274B to $394B"}
+{"type":"tool_result","timestamp":"2026-01-30T11:14:05.123Z","toolName":"get_income_statements","args":{"ticker":"AAPL","period":"annual","limit":5},"result":{...},"llmSummary":"获取了苹果公司近 5 个财年的利润表，营收从 2740 亿美元增长至 3940 亿美元"}
 ```
 
-This makes it easy to inspect exactly what data the agent gathered and how it interpreted results.
+这些记录可以帮助你查看 Dexter 获取了哪些数据，以及它如何解读这些数据。
 
-## 📱 How to Use with WhatsApp
+## 📱 在 WhatsApp 中使用
 
-Chat with Dexter through WhatsApp by linking your phone to the gateway. Messages you send to yourself are processed by Dexter and responses are sent back to the same chat.
+把 WhatsApp 账号连接到 Dexter 网关后，就可以通过 WhatsApp 提问。在和自己的对话中发送消息，Dexter 会在同一个对话里回复。
 
-**Quick start:**
 ```bash
-# Link your WhatsApp account (scan QR code)
+# 扫描二维码，连接你的 WhatsApp 账号
 bun run gateway:login
 
-# Start the gateway
+# 启动网关
 bun run gateway
 ```
 
-Then open WhatsApp, go to your own chat (message yourself), and ask Dexter a question.
+然后打开 WhatsApp，找到与自己的聊天窗口，发送一个问题给 Dexter。
 
-For detailed setup instructions, configuration options, and troubleshooting, see the [WhatsApp Gateway README](src/gateway/channels/whatsapp/README.md).
+详细的安装步骤、配置选项和故障排查见 [WhatsApp 网关说明](src/gateway/channels/whatsapp/README.md)。
 
-## 🤝 How to Contribute
+## 🤝 参与贡献
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+1. 在 GitHub 上 Fork 本仓库。
+2. 创建功能分支。
+3. 提交修改。
+4. 将分支推送到你的仓库。
+5. 发起拉取请求（Pull Request）。
 
-**Important**: Please keep your pull requests small and focused.  This will make it easier to review and merge.
+请让每个拉取请求聚焦于一项改动，以便审查和合并。
 
+## 📄 许可证
 
-## 📄 License
-
-This project is licensed under the MIT License.
+本项目采用 MIT 许可证。
